@@ -1,0 +1,21 @@
+[Unit]
+Description=A SSH and Telnet honeypot service
+After=network.target
+After=rsyslog.service
+
+[Service]
+User=cowrie
+Group=cowrie
+
+Restart=always
+RestartSec=5
+
+Environment=PYTHONPATH=/home/cowrie/cowrie/src
+WorkingDirectory=/home/cowrie/cowrie
+
+ExecStart=/home/cowrie/cowrie/cowrie-env/bin/python /home/cowrie/cowrie/cowrie-env/bin/twistd -y src/twisted/plugins/cowrie_plugin.py --umask 0022 --nodaemon --logger cowrie.python.logfile.logger cowrie
+
+
+[Install]
+WantedBy=multi-user.target
+
